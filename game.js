@@ -248,22 +248,31 @@ function startCountdown() {
 
 function updatePaddle() {
     if (useButtonInput) {
-        // Continuous movement while holding visual buttons or keys
+        // Continuous movement with a smooth deceleration/lerp factor
         if (isPressingLeft) {
-            paddle.x -= paddle.speed;
+            paddle.dx = -paddle.speed;
+        } else if (isPressingRight) {
+            paddle.dx = paddle.speed;
+        } else {
+            // Instantly stop or decay velocity so it doesn't drift/fly away
+            paddle.dx = 0; 
         }
-        if (isPressingRight) {
-            paddle.x += paddle.speed;
-        }
+        
+        // Move the paddle using the controlled velocity
+        paddle.x += paddle.dx;
     } else {
-        // Smooth mouse tracking
-        paddle.x += (mouseX - paddle.x - paddle.w / 2) * 0.2;
+        // Smooth mouse/desktop finger tracking
+        paddle.x += (mouseX - paddle.x - paddle.w / 2) * 0.15;
     }
 
     // Border security: prevent leaving canvas boundaries
-    if (paddle.x < 0) paddle.x = 0;
+    if (paddle.x < 0) {
+        paddle.x = 0;
+        paddle.dx = 0;
+    }
     if (paddle.x + paddle.w > canvas.width) {
         paddle.x = canvas.width - paddle.w;
+        paddle.dx = 0;
     }
 }
 
