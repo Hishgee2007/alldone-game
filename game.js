@@ -72,19 +72,19 @@ let cols = 6;
 ========================================== */
 
 let mouseX = canvas.width / 2;
-let useButtonInput = false; // Swaps between mouse-tracking and button mode
+let useButtonInput = false; 
 let isPressingLeft = false;
 let isPressingRight = false;
 
-// 1. Mouse Movement Tracking (Only tracks if screen buttons aren't being used)
+// 1. Mouse Movement Tracking
 document.addEventListener("mousemove", (e) => {
     if (!useButtonInput) {
         const rect = canvas.getBoundingClientRect();
-        mouseX = e.clientX - rect.left;
+        mouseX = (e.clientX - rect.left) * (canvas.width / rect.width);
     }
 });
 
-// 2. Keyboard Arrow Keys (Alternative fallback)
+// 2. Keyboard Arrow Keys
 document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") {
         useButtonInput = true;
@@ -101,49 +101,34 @@ document.addEventListener("keyup", (e) => {
     if (e.key === "ArrowRight") isPressingRight = false;
 });
 
-// 3. Screen Button Controls Setup (Forces buttons to always show and accept taps + clicks)
+// 3. Absolute Priority Touch Setup
 function setupScreenButtons() {
-    // Force container style to be visible on ALL devices permanently
     mobileControls.className = "mobile-controls-container";
 
-    /* --- LEFT BUTTON EVENTS --- */
-    // For phones
-    leftBtn.addEventListener("touchstart", (e) => {
-        e.preventDefault();
-        useButtonInput = true;
-        isPressingLeft = true;
-    });
-    leftBtn.addEventListener("touchend", (e) => {
-        e.preventDefault();
-        isPressingLeft = false;
-    });
-    // For desktop mice
-    leftBtn.addEventListener("mousedown", (e) => {
-        useButtonInput = true;
-        isPressingLeft = true;
-    });
-    leftBtn.addEventListener("mouseup", () => isPressingLeft = false);
-    leftBtn.addEventListener("mouseleave", () => isPressingLeft = false);
+    function bindMobileBtn(element, startPress, endPress) {
+        element.addEventListener("touchstart", (e) => {
+            e.stopPropagation(); 
+            if (e.cancelable) e.preventDefault();
+            useButtonInput = true;
+            startPress();
+        }, { passive: false });
 
+        element.addEventListener("touchend", (e) => {
+            e.stopPropagation();
+            if (e.cancelable) e.preventDefault();
+            endPress();
+        }, { passive: false });
 
-    /* --- RIGHT BUTTON EVENTS --- */
-    // For phones
-    rightBtn.addEventListener("touchstart", (e) => {
-        e.preventDefault();
-        useButtonInput = true;
-        isPressingRight = true;
-    });
-    rightBtn.addEventListener("touchend", (e) => {
-        e.preventDefault();
-        isPressingRight = false;
-    });
-    // For desktop mice
-    rightBtn.addEventListener("mousedown", (e) => {
-        useButtonInput = true;
-        isPressingRight = true;
-    });
-    rightBtn.addEventListener("mouseup", () => isPressingRight = false);
-    rightBtn.addEventListener("mouseleave", () => isPressingRight = false);
+        element.addEventListener("mousedown", (e) => {
+            useButtonInput = true;
+            startPress();
+        });
+        element.addEventListener("mouseup", endPress);
+        element.addEventListener("mouseleave", endPress);
+    }
+
+    bindMobileBtn(leftBtn, () => { isPressingLeft = true; }, () => { isPressingLeft = false; });
+    bindMobileBtn(rightBtn, () => { isPressingRight = true; }, () => { isPressingRight = false; });
 }
 
 setupScreenButtons();
