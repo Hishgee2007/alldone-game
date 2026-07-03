@@ -23,7 +23,7 @@ const mobileControls = document.getElementById("mobileControls");
 const leftBtn = document.getElementById("leftBtn");
 const rightBtn = document.getElementById("rightBtn");
 
-/* ==========================================
+/* =========================================
    GAME STATE
 ========================================== */
 
