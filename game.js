@@ -248,24 +248,18 @@ function startCountdown() {
 
 function updatePaddle() {
     if (useButtonInput) {
-        // Continuous movement with a smooth deceleration/lerp factor
         if (isPressingLeft) {
             paddle.dx = -paddle.speed;
         } else if (isPressingRight) {
             paddle.dx = paddle.speed;
         } else {
-            // Instantly stop or decay velocity so it doesn't drift/fly away
             paddle.dx = 0; 
         }
-        
-        // Move the paddle using the controlled velocity
         paddle.x += paddle.dx;
     } else {
-        // Smooth mouse/desktop finger tracking
         paddle.x += (mouseX - paddle.x - paddle.w / 2) * 0.15;
     }
 
-    // Border security: prevent leaving canvas boundaries
     if (paddle.x < 0) {
         paddle.x = 0;
         paddle.dx = 0;
