@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Бидний 2 жилийн ой ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background"></div>
+
+<div id="hearts"></div>
+
+<div id="startScreen" class="screen">
+
+    <div class="card">
+
+        <h1>ready yuu</h1>
+
+        <p>
+            ontsgoi zuil suuldn bgaaa
+            <br><br>
+            ghde ehled
+            <br>
+            enig dawah hergte
+        </p>
+
+        <button id="startButton">
+            ehlii
+        </button>
+
+    </div>
+
+</div>
+
+<div id="countdown" class="hidden">
+    3
+</div>
+
+<div id="scoreBoard">
+
+    <div class="title">
+        mini love game 
+    </div>
+
+    <div class="score">
+        score
+        <span id="score">
+            0
+        </span>
+        /20
+    </div>
+
+</div>
+
+<div id="gameContainer">
+
+    <canvas
+        id="gameCanvas"
+        width="1100"
+        height="650">
+    </canvas>
+
+</div>
+
+<div id="mobileControls" class="mobile-controls-hidden">
+    <button id="leftBtn" class="nav-btn">◀</button>
+    <button id="rightBtn" class="nav-btn">▶</button>
+</div>
+
+<div id="endScreen" class="screen hidden">
+
+    <div class="card">
+
+        <h1 id="endTitle">
+             ylclashd mundgen
+        </h1>
+
+        <p id="endMessage">
+        </p>
+
+        <button id="endButton">
+            dragih n
+        </button>
+
+    </div>
+
+</div>
+
+<script src="game.js"></script>
+
+</body>
+</html>

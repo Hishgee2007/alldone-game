@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 2 jiliin oi waaww</title>
+
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            font-family:'Poppins',sans-serif;
+            overflow:hidden;
+            color:white;
+            text-align:center;
+            background:linear-gradient(-45deg,#ff4da6,#7209b7,#3a0ca3,#ff7ac3);
+            background-size:400% 400%;
+            animation:bg 10s ease infinite;
+        }
+
+        @keyframes bg{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        h1{
+            font-size:60px;
+            margin-bottom:20px;
+            text-shadow:0 0 25px rgba(255,255,255,0.7);
+            animation:pop 1.5s ease;
+        }
+
+        @keyframes pop{
+            from{transform:scale(0.5);opacity:0;}
+            to{transform:scale(1);opacity:1;}
+        }
+
+        p{
+            font-size:24px;
+            max-width:700px;
+            line-height:1.8;
+            animation:fade 2s ease;
+        }
+
+        @keyframes fade{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+
+        .heart{
+            position:absolute;
+            color:white;
+            font-size:20px;
+            animation:float 6s linear infinite;
+            opacity:0.6;
+        }
+
+        @keyframes float{
+            0%{transform:translateY(100vh) rotate(0deg);}
+            100%{transform:translateY(-10vh) rotate(360deg);}
+        }
+
+        button{
+            margin-top:40px;
+            padding:15px 40px;
+            font-size:20px;
+            border:none;
+            border-radius:50px;
+            cursor:pointer;
+            background:white;
+            color:#ff4da6;
+            font-weight:bold;
+            box-shadow:0 0 20px rgba(255,255,255,0.4);
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1> 2 jiliin oi waaww</h1>
+
+    <p>
+        toglomig dawsand bayr hurgey<br><br>
+
+        special lovely ymnud bicn<br>
+        special lovely ymnud bicn2<br><br>
+
+        hairtaishuuu
+    </p>
+
+    <button onclick="showMessage()">
+        nuuts message neeh
+    </button>
+
+    <script>
+        function showMessage(){
+            alert("special lovely words3");
+        }
+
+        // floating hearts
+        function createHeart(){
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerText = "❤️";
+            heart.style.left = Math.random()*100 + "vw";
+            heart.style.animationDuration = (3+Math.random()*5)+"s";
+            document.body.appendChild(heart);
+
+            setTimeout(()=>heart.remove(),8000);
+        }
+
+        setInterval(createHeart,400);
+    </script>
+
+</body>
+</html>
